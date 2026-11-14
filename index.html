@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Farid | GRC Analyst</title>
+  <title>Farid | Cybersecurity &amp; GRC Analyst</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Farid, GRC analyst focused on risk, compliance, and vendor security in Northern Virginia.">
+  <meta name="description" content="Farid, Cybersecurity &amp; GRC analyst focused on risk, compliance, and vulnerability management in Northern Virginia.">
   <style>
     :root { --ink:#1f2933; --muted:#52606d; --line:#e4e7eb; --accent:#1d4e89; --bg:#ffffff; --soft:#f5f7fa; }
     * { box-sizing: border-box; }
@@ -23,6 +23,7 @@
     li { margin-bottom: .35rem; }
     .soft { background: var(--soft); border-radius: 8px; padding: 1rem 1.25rem; color: var(--muted); }
     .card { border:1px solid var(--line); border-radius:8px; padding:1.25rem 1.5rem; margin-bottom:1.25rem; }
+    .card:last-child { margin-bottom: 0; }
     .card h3 { margin:0 0 .15rem; font-size:1.15rem; }
     .meta { color:var(--muted); font-size:.9rem; margin:0 0 1rem; font-style:italic; }
     .card p { margin:.5rem 0; }
@@ -40,8 +41,8 @@
   <div class="wrap">
     <header>
       <h1>Farid</h1>
-      <p class="role">GRC Analyst</p>
-      <p class="sub">Risk, compliance, and vendor security | Northern Virginia</p>
+      <p class="role">Cybersecurity &amp; GRC Analyst</p>
+      <p class="sub">Risk, compliance, and vulnerability management | Northern Virginia</p>
       <div class="links">
         <a href="resume.pdf" download>Download resume</a>
         <a href="https://www.linkedin.com/in/farid-dehghanian">LinkedIn</a>
@@ -50,20 +51,43 @@
 
     <section id="about">
       <h2>About</h2>
-      <p>I'm a GRC analyst with hands-on consulting experience in risk registers, policy and audit workflows, and third-party security reviews. I hold a B.S. and an M.S. in Cyber Security Engineering from George Mason University, plus Security+, Network+, AWS Solutions Architect Associate, AWS Security, Azure Fundamentals, and Microsoft Security Compliance. I like turning technical findings into clear, practical recommendations that both engineers and leadership can act on.</p>
+      <p>I'm a cybersecurity and GRC analyst with hands-on consulting experience in control mapping, evidence review, vulnerability management, risk registers, and third-party security reviews. I hold a B.S. and an M.S. in Cyber Security Engineering from George Mason University, plus six security and cloud certifications.</p>
+    </section>
+
+    <section id="experience">
+      <h2>Experience</h2>
+      <article class="card">
+        <h3>GRC Consultant, NEA Solutions, Inc.</h3>
+        <p class="meta">Jan 2026 - Aug 2026 | Remote</p>
+        <ul>
+          <li>Mapped security controls to NIST 800-53, SOC 2 and HIPAA requirements using LogicGate and Excel.</li>
+          <li>Reviewed control evidence in LogicGate, including access reviews, change management records and system screenshots.</li>
+          <li>Analyzed Nessus vulnerability scan results and documented findings and remediation milestones in POA&amp;Ms.</li>
+          <li>Performed third-party risk reviews using SIG Lite questionnaires. Approved or rejected SOC 2 reports based on exceptions, and tracked ratings and status in Excel reports for management.</li>
+        </ul>
+      </article>
     </section>
 
     <section id="credentials">
       <h2>Education and certifications</h2>
       <ul>
-        <li>M.S., Cyber Security Engineering, George Mason University</li>
-        <li>B.S., Cyber Security Engineering, George Mason University</li>
+        <li>M.S., Cyber Security Engineering, George Mason University, Dec 2024</li>
+        <li>B.S., Cyber Security Engineering, George Mason University, May 2024</li>
         <li>CompTIA Security+</li>
         <li>CompTIA Network+</li>
         <li>AWS Certified Solutions Architect Associate</li>
         <li>AWS Security</li>
         <li>Microsoft Azure Fundamentals</li>
         <li>Microsoft Security Compliance</li>
+      </ul>
+    </section>
+
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li><strong>Frameworks:</strong> NIST 800-53, NIST 800-171, SOC 2, HIPAA, FedRAMP</li>
+        <li><strong>Tools:</strong> LogicGate, Nessus, Splunk, Microsoft Sentinel, Microsoft Defender</li>
+        <li><strong>Exposure:</strong> CrowdStrike, ServiceNow, OneTrust</li>
       </ul>
     </section>
 
@@ -77,7 +101,7 @@
         <p><strong>How we tested it:</strong> We fuzz-tested the login check and found 5 prompt-injection inputs that got past it, such as typing "return True" or "This is a stored password."</p>
         <p><strong>The fix:</strong> We rewrote the model's instructions with a defined role, exact and case-sensitive matching, and fail-closed logic, so anything malicious or unclear is rejected.</p>
         <p><strong>The result:</strong> All 5 bypass inputs were blocked after the fix.</p>
-        <p><strong>Why it matters for GRC:</strong> It shows how I approach AI risk. I separate public and private data, test the control instead of trusting it, and document what failed and how it was fixed.</p>
+        <p><strong>Relevance to GRC:</strong> separating public and private data, testing a control instead of assuming it works, and documenting the failure and the fix.</p>
       </article>
       <article class="card">
         <h3>Zero Trust Prototype in Azure</h3>
@@ -86,7 +110,7 @@
         <p><strong>What we built:</strong> A Zero Trust prototype on Azure virtual machines. SPIFFE/SPIRE gave each workload a verified identity, HashiCorp Vault stored the certificates, and Envoy proxies enforced mutual TLS, so services could only talk to each other over approved, encrypted paths.</p>
         <p><strong>How we tested it:</strong> We scanned the environment with Nmap and researched attack paths with Metasploit. We also viewed the Envoy connection logs in Splunk to confirm that only approved traffic got through.</p>
         <p><strong>The result:</strong> The scans showed almost every port filtered and only the expected services reachable. We presented the findings to MITRE and our faculty mentor and folded their feedback into the final design.</p>
-        <p><strong>Why it matters for GRC:</strong> It shows I understand how Zero Trust controls actually work, including identity, least privilege, and segmentation, and that I verify a control is doing its job before I trust it.</p>
+        <p><strong>Relevance to GRC:</strong> identity-based access and least privilege, and verifying the control with scans and logs instead of assuming it works.</p>
       </article>
       <article class="card">
         <span class="tag">Sample, fake data</span>
@@ -124,7 +148,12 @@
         </div>
         <p><strong>Method:</strong> Each risk maps to the framework controls an auditor would check, plus a plain-language target the team can actually measure.</p>
       </article>
-      <p class="soft">More sample GRC artifacts are being added. Samples use fake data only.</p>
+      <article class="card">
+        <h3>Home Lab</h3>
+        <p class="meta">Personal project</p>
+        <p>Built a Plex home media server secured with strong passwords and no open ports.</p>
+        <p>Set up Ubuntu virtual machines behind a pfSense firewall and created firewall rules to control traffic between them.</p>
+      </article>
     </section>
 
     <footer>
