@@ -34,6 +34,14 @@
     th { background: var(--soft); }
     .tag { display:inline-block; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; background:#fff4e5; color:#8a4b00; padding:.15rem .5rem; border-radius:4px; margin-bottom:.5rem; }
     .high { color:#b42318; font-weight:600; } .med { color:#8a4b00; font-weight:600; }
+    .status { font-weight:600; }
+    .status-closed { color:#276749; }
+    .status-progress { color:var(--accent); }
+    .status-open { color:var(--muted); }
+    .status-accepted { color:#4a5568; }
+    table.poam { font-size:.8rem; }
+    table.poam th, table.poam td { padding:.4rem .35rem; }
+    table.poam th:nth-child(7), table.poam td:nth-child(7) { white-space:nowrap; }
     footer { padding: 2rem 0 4rem; color: var(--muted); font-size: .9rem; }
   </style>
 </head>
@@ -147,6 +155,25 @@
           </table>
         </div>
         <p><strong>Method:</strong> Each risk maps to the framework controls an auditor would check, plus a plain-language target the team can actually measure.</p>
+      </article>
+      <article class="card" id="sample-poam">
+        <span class="tag">Sample, fake data</span>
+        <h3>Sample POA&amp;M: NIST 800-53</h3>
+        <p class="meta">Northwind Health Partners is a fictional company. No real client data.</p>
+        <p>A sample plan of action and milestones for findings from vulnerability scans and access reviews.</p>
+        <div class="tablewrap">
+          <table class="poam">
+            <thead><tr><th>ID</th><th>Weakness</th><th>Control</th><th>Severity</th><th>Owner</th><th>Planned remediation</th><th>Milestone</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>P1</td><td>Outdated OpenSSL on 3 web servers (Nessus scan)</td><td>SI-2, RA-5</td><td class="high">High</td><td>IT Operations</td><td>Patch to a supported version and rescan to confirm</td><td>Mar 15, 2025</td><td class="status status-closed">Closed</td></tr>
+              <tr><td>P2</td><td>Terminated user accounts still active after 30 days (access review)</td><td>AC-2</td><td class="high">High</td><td>HR + IT</td><td>Tie account disable to the HR offboarding ticket, and run a monthly access review</td><td>Jun 30, 2025</td><td class="status status-progress">In progress</td></tr>
+              <tr><td>P3</td><td>Admin console without MFA</td><td>IA-2</td><td class="high">High</td><td>Security Team</td><td>Enforce MFA for all admin accounts</td><td>Jul 31, 2025</td><td class="status status-progress">In progress</td></tr>
+              <tr><td>P4</td><td>Laptops missing full-disk encryption (see risk register R4)</td><td>SC-28, CM-6</td><td class="med">Medium</td><td>IT Operations</td><td>Enable encryption through device management, and report compliance</td><td>Sep 30, 2025</td><td class="status status-open">Open</td></tr>
+              <tr><td>P5</td><td>Legacy lab system that cannot be patched</td><td>SI-2, CM-6</td><td class="med">Medium</td><td>System Owner</td><td>Risk accepted: isolated on a separate network segment, no internet access, replacement planned, and reviewed every 6 months</td><td>Jul 15, 2025</td><td class="status status-accepted">Risk accepted</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Method:</strong> Each finding from a vulnerability scan or assessment is tied to a NIST 800-53 control, an owner, a milestone date, and a status, so progress can be tracked until closure. Risk-accepted items keep a written justification and a review date.</p>
       </article>
       <article class="card">
         <h3>Home Lab</h3>
