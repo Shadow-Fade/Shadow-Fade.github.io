@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Farid | Cybersecurity &amp; GRC Analyst</title>
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="Farid, Cybersecurity &amp; GRC analyst focused on risk, compliance, and vulnerability management in Northern Virginia.">
+  <meta name="description" content="Farid, Cybersecurity &amp; GRC analyst focused on risk, compliance, and security operations in Northern Virginia.">
   <style>
     :root { --ink:#1f2933; --muted:#52606d; --line:#e4e7eb; --accent:#1d4e89; --bg:#ffffff; --soft:#f5f7fa; }
     * { box-sizing: border-box; }
@@ -42,6 +42,8 @@
     table.poam { font-size:.8rem; }
     table.poam th, table.poam td { padding:.4rem .35rem; }
     table.poam th:nth-child(7), table.poam td:nth-child(7) { white-space:nowrap; }
+    table.ir { font-size:.8rem; }
+    table.ir th, table.ir td { padding:.4rem .4rem; }
     footer { padding: 2rem 0 4rem; color: var(--muted); font-size: .9rem; }
   </style>
 </head>
@@ -50,7 +52,7 @@
     <header>
       <h1>Farid</h1>
       <p class="role">Cybersecurity &amp; GRC Analyst</p>
-      <p class="sub">Risk, compliance, and vulnerability management | Northern Virginia</p>
+      <p class="sub">Risk, compliance, and security operations | Northern Virginia</p>
       <div class="links">
         <a href="resume.pdf" download>Download resume</a>
         <a href="https://www.linkedin.com/in/farid-dehghanian">LinkedIn</a>
@@ -83,10 +85,10 @@
         <li>B.S., Cyber Security Engineering, George Mason University, May 2024</li>
         <li>CompTIA Security+</li>
         <li>CompTIA Network+</li>
-        <li>AWS Certified Solutions Architect Associate</li>
-        <li>AWS Security</li>
-        <li>Microsoft Azure Fundamentals</li>
-        <li>Microsoft Security Compliance</li>
+        <li>AWS Certified Solutions Architect - Associate</li>
+        <li>AWS Certified Security - Specialty</li>
+        <li>Microsoft Azure Fundamentals (AZ-900)</li>
+        <li>Microsoft Security, Compliance, and Identity Fundamentals (SC-900)</li>
       </ul>
     </section>
 
@@ -119,6 +121,25 @@
         <p><strong>How we tested it:</strong> We scanned the environment with Nmap and researched attack paths with Metasploit. We also viewed the Envoy connection logs in Splunk to confirm that only approved traffic got through.</p>
         <p><strong>The result:</strong> The scans showed almost every port filtered and only the expected services reachable. We presented the findings to MITRE and our faculty mentor and folded their feedback into the final design.</p>
         <p><strong>Relevance to GRC:</strong> identity-based access and least privilege, and verifying the control with scans and logs instead of assuming it works.</p>
+      </article>
+      <article class="card" id="sample-soc-ir">
+        <span class="tag">Sample, fake data</span>
+        <h3>Sample SOC Triage &amp; Incident Response Case Note (Network &amp; Host)</h3>
+        <p class="meta">Northwind Health Partners is a fictional company. No real client data.</p>
+        <p><strong>Scenario:</strong> A SIEM alert fires for encoded PowerShell on a Northwind Health Partners workstation shortly after the user opened a phishing attachment. Wireshark analysis of the captured traffic (PCAP) confirms the workstation is making periodic HTTPS connections to an outside server, consistent with command-and-control beaconing.</p>
+        <div class="tablewrap">
+          <table class="ir">
+            <thead><tr><th>Phase</th><th>Source / Tool</th><th>Finding &amp; ATT&amp;CK</th><th>Action Taken</th></tr></thead>
+            <tbody>
+              <tr><td>Detection</td><td>SIEM alert (Splunk)</td><td>High-severity alert: powershell.exe launched with -EncodedCommand on workstation NW-WS-042 at 2026-11-10 14:06 UTC</td><td>Opened a case, recorded the alert details in UTC, and started triage</td></tr>
+              <tr><td>Host Triage</td><td>Endpoint process tree, PowerShell logs</td><td>outlook.exe opened invoice_Nov.docm, which spawned powershell.exe with an encoded download command (T1566.001 Spearphishing Attachment; T1059.001 PowerShell)</td><td>Collected the process tree, the attachment hash, and PowerShell script block logs</td></tr>
+              <tr><td>Network / PCAP Analysis</td><td>Wireshark, firewall logs</td><td>HTTPS connections from NW-WS-042 to 198.51.100.77 about every 60 seconds with a small, regular jitter, matching a beacon pattern (T1071.001 Web Protocols)</td><td>Extracted the destination IP, domain, and TLS certificate details as IOCs, and saved the PCAP as evidence</td></tr>
+              <tr><td>Containment &amp; Eradication</td><td>EDR, identity provider, firewall</td><td>Compromised host and user credentials still active</td><td>Isolated the host through EDR, reset the user's password and revoked sessions, and blocked 198.51.100.77 and the C2 domain at the firewall</td></tr>
+              <tr><td>Recovery &amp; Tuning</td><td>Imaging, SIEM</td><td>No other hosts showed the same attachment hash or beacon destination</td><td>Reimaged the workstation from a clean image, returned it to the user, and tuned the SIEM rule to alert on encoded PowerShell spawned by Office apps</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p><strong>Chain-of-Custody &amp; Stakeholder Summary:</strong> Each evidence item (the email attachment, process tree export, PowerShell logs, and PCAP) was logged with the collector's name, the UTC timestamp, the SHA-256 hash, and the storage location, and every transfer was recorded. For IT, the recommendation was to keep the C2 block in place, reset credentials for any other user who opened the attachment, and confirm the reimage before reconnecting the host. For leadership, the summary was one sentence: one workstation was compromised through a phishing attachment, it was contained the same day, no other hosts were affected, and mail filtering and user awareness reminders were recommended.</p>
       </article>
       <article class="card">
         <span class="tag">Sample, fake data</span>
